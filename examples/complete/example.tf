@@ -2,10 +2,6 @@ provider "azurerm" {
   features {}
 }
 
-data "azurerm_monitor_diagnostic_categories" "storage" {
-  resource_id = "${module.storage_account.storage_account_id}/blobServices/default"
-}
-
 # -----------------------------------------------------------------------------
 # Resource Group
 # -----------------------------------------------------------------------------
