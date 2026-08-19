@@ -32,9 +32,8 @@ module "log_analytics" {
   name                = "law-diagnostic-settings-test"
   location            = var.location
   resource_group_name = module.resource_group.resource_group_name
-
-  environment = var.environment
-  extra_tags  = var.extra_tags
+  environment         = var.environment
+  extra_tags          = var.extra_tags
 }
 
 # -----------------------------------------------------------------------------

@@ -51,14 +51,22 @@ variable "partner_solution_id" {
   default     = null
 }
 
+
 variable "log_analytics_destination_type" {
-  description = "Log Analytics destination type. Valid values are AzureDiagnostics or Dedicated."
+  description = "Optional Log Analytics destination type. Valid values are AzureDiagnostics or Dedicated."
   type        = string
-  default     = "Dedicated"
+  default     = null
 
   validation {
-    condition     = contains(["AzureDiagnostics", "Dedicated"], var.log_analytics_destination_type)
-    error_message = "log_analytics_destination_type must be AzureDiagnostics or Dedicated."
+    condition = (
+      var.log_analytics_destination_type == null
+      ? true
+      : contains(
+        ["AzureDiagnostics", "Dedicated"],
+        var.log_analytics_destination_type
+      )
+    )
+    error_message = "log_analytics_destination_type must be null, AzureDiagnostics, or Dedicated."
   }
 }
 
@@ -78,9 +86,17 @@ variable "logs" {
   validation {
     condition = alltrue([
       for log in var.logs :
-      (try(log.category, null) != null) != (try(log.category_group, null) != null)
+      (
+        (log.category != null) != (log.category_group != null)
+      ) &&
+      (
+        log.category != null
+        ? length(trimspace(log.category)) > 0
+        : length(trimspace(log.category_group)) > 0
+      )
     ])
-    error_message = "Each log must specify exactly one of category or category_group."
+
+    error_message = "Each log must specify exactly one non-empty category or category_group."
   }
 }
 
@@ -110,10 +126,4 @@ variable "timeouts" {
   })
 
   default = {}
-}
-
-variable "extra_tags" {
-  description = "Additional tags retained for module consistency. Diagnostic settings themselves do not expose a tags argument in AzureRM."
-  type        = map(string)
-  default     = {}
 }
