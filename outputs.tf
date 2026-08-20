@@ -13,7 +13,7 @@ output "name" {
 
 output "resource" {
   description = "Full Azure Monitor Diagnostic Setting resource object."
-  value       = azurerm_monitor_diagnostic_setting.main
+  value       = azurerm_monitor_diagnostic_setting.main.id
 }
 
 output "target_resource_id" {
