@@ -1,19 +1,9 @@
 ##-----------------------------------------------------------------------------
 ## Outputs
 ##-----------------------------------------------------------------------------
-output "diagnostic_setting_id" {
-  description = "Diagnostic Setting resource ID."
-  value       = module.diagnostic_settings.id
-}
-
-output "diagnostic_setting_name" {
-  description = "Diagnostic Setting name."
-  value       = module.diagnostic_settings.name
-}
-
-output "target_resource_id" {
-  description = "Target resource ID."
-  value       = module.diagnostic_settings.target_resource_id
+output "diagnostic_setting_ids" {
+  description = "Diagnostic setting IDs keyed by target."
+  value       = module.diagnostic_settings.ids
 }
 
 output "log_analytics_workspace_id" {

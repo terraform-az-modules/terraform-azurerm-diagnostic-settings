@@ -20,3 +20,9 @@ variable "extra_tags" {
     Owner = "platform"
   }
 }
+
+variable "private_dns_zone_ids" {
+  type        = string
+  default     = null
+  description = "The ID of the private DNS zone."
+}
